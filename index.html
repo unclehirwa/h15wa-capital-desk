@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>H15WA • One-Way Task Desk</title>
+<style>
+:root{--bg:#0b0d10;--panel:#14181e;--panel2:#1b2028;--line:#2a313b;--text:#eef2f6;--muted:#9aa5b2;--lime:#b9f34a;--red:#ff6b6b;--blue:#8ebaff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#17202a 0,#0b0d10 55%);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:1050px;margin:auto;padding:28px 18px 60px}.brand{display:flex;align-items:center;gap:12px;margin-bottom:26px}.mark{width:42px;height:42px;border:2px solid var(--lime);border-radius:50%;display:grid;place-items:center;color:var(--lime);font-weight:900}.brand h1{font-size:18px;letter-spacing:.12em;margin:0}.brand p{margin:2px 0;color:var(--muted);font-size:12px;letter-spacing:.08em}
+.hero{display:flex;justify-content:space-between;gap:20px;align-items:flex-end;margin-bottom:22px}.eyebrow{color:var(--lime);font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}.hero h2{font-size:clamp(25px,4vw,38px);line-height:1.1;margin:8px 0}.hero p{color:var(--muted);max-width:580px;margin:0}.status{border:1px solid var(--line);border-radius:12px;padding:12px 16px;min-width:130px;text-align:right;background:#101419}.status b{display:block;color:var(--lime);font-size:20px}.status span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0}.metric,.card{background:linear-gradient(145deg,var(--panel),#111419);border:1px solid var(--line);border-radius:16px;padding:18px}.metric label{display:block;color:var(--muted);font-size:12px;margin-bottom:8px}.metric strong{font-size:clamp(18px,2.8vw,25px);font-variant-numeric:tabular-nums}.metric small{display:block;color:var(--muted);font-size:11px;margin-top:5px}
+.progress-wrap{margin:16px 0 24px}.progress-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-bottom:8px}.bar{height:8px;background:#252b33;border-radius:99px;overflow:hidden}.bar div{height:100%;width:0;background:linear-gradient(90deg,#78bb27,var(--lime));transition:width .25s}
+.layout{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}.card h3{margin:0 0 14px;font-size:16px}.taskhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.tasknum{font-size:12px;color:var(--muted)}.pill{font-size:10px;letter-spacing:.1em;font-weight:800;padding:6px 9px;border-radius:99px;background:#26321a;color:var(--lime)}
+.current-balance{font-size:clamp(28px,4vw,38px);font-weight:800;font-variant-numeric:tabular-nums;margin:4px 0 2px}.muted{color:var(--muted)}.sub{font-size:12px;color:var(--muted)}.formrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:7px}.field input{width:100%;background:#0d1014;border:1px solid #343c47;color:var(--text);padding:12px;border-radius:10px;font:inherit;outline:none}.field input:focus{border-color:var(--lime)}.calc{background:#0e1318;border:1px solid #28313a;border-radius:12px;padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:12px}.calc label{font-size:11px;color:var(--muted);display:block}.calc b{font-size:18px;font-variant-numeric:tabular-nums}.warning{font-size:12px;color:#ffcf7a;margin:12px 0 0}
+button{cursor:pointer;border:0;font:inherit;font-weight:800;border-radius:11px;padding:13px 16px}.primary{width:100%;margin-top:16px;background:var(--lime);color:#11170a}.primary:disabled{background:#353c43;color:#7d8792;cursor:not-allowed}.secondary{background:#222832;color:var(--text);border:1px solid var(--line)}
+.history{max-height:420px;overflow:auto}.history-row{display:grid;grid-template-columns:48px 1fr auto;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #252b33}.history-row:last-child{border-bottom:0}.num{font-size:11px;color:var(--muted)}.history-row strong{display:block;font-size:13px}.history-row small{color:var(--muted);font-size:11px}.locked{color:#8c96a2;font-size:11px}.up{color:var(--lime)}.down{color:var(--red)}.future{opacity:.48}.notice{margin-top:16px;padding:12px 14px;border:1px solid #3d3320;background:#211b11;color:#d9bd85;border-radius:12px;font-size:12px}.footer{margin-top:22px;color:#76818d;font-size:11px;text-align:center}
+@media(max-width:760px){.metrics{grid-template-columns:1fr 1fr}.layout{grid-template-columns:1fr}.hero{align-items:flex-start;flex-direction:column}.status{text-align:left}.formrow{grid-template-columns:1fr}.metric{padding:14px}}
+</style>
+</head>
+<body>
+<main>
+  <div class="brand"><div class="mark">15</div><div><h1>H15WA • ONE-WAY TASK DESK</h1><p>DO UNTIL NEVER · #BeValuable</p></div></div>
+  <section class="hero"><div><div class="eyebrow">Sequential execution system</div><h2>One task. One decision.<br>Never go backward.</h2><p>Record the current task, confirm its outcome, and permanently lock it. Completed tasks cannot be edited or reopened. Future tasks remain locked.</p></div><div class="status"><span>Plan status</span><b id="planStatus">ACTIVE</b><span id="taskStatus">Task 1 ready</span></div></section>
+  <section class="metrics">
+    <div class="metric"><label>Current recorded capital</label><strong id="balance">500.00 RWF</strong><small>Latest confirmed balance</small></div>
+    <div class="metric"><label>Projected target</label><strong id="target">2,000,000.00</strong><small>RWF goal</small></div>
+    <div class="metric"><label>Tasks locked</label><strong id="done">0 / 108</strong><small>Completed permanently</small></div>
+    <div class="metric"><label>Progress to target</label><strong id="progressPct">0.00%</strong><small>Based on recorded balance</small></div>
+  </section>
+  <div class="progress-wrap"><div class="progress-meta"><span>Plan completion</span><span id="progressText">0 of 108 tasks</span></div><div class="bar"><div id="progressBar"></div></div></div>
+  <section class="layout">
+    <div class="card" id="currentCard">
+      <div class="taskhead"><div><div class="eyebrow">Current unlocked task</div><div class="tasknum" id="taskDate">Day 1 · Dec 31, 2026</div></div><span class="pill" id="pill">READY</span></div>
+      <h3 id="taskTitle">Task 1 of 108</h3>
+      <div class="sub">Starting balance</div><div class="current-balance" id="taskStart">500.00 RWF</div>
+      <div class="sub">Planned return at 8%</div><div class="current-balance up" id="plannedEnd">540.00 RWF</div>
+      <div class="formrow">
+        <div class="field"><label for="rate">Planned return per task (%)</label><input id="rate" type="number" min="-100" max="1000" step="0.01" value="8"></div>
+        <div class="field"><label for="actual">Actual ending balance (RWF)</label><input id="actual" type="number" min="0" step="0.01" placeholder="Enter result"></div>
+      </div>
+      <div class="calc"><div><label>Projected gain</label><b id="gain">+40.00 RWF</b></div><div><label>Daily task count</label><b id="dayCount">10 tasks</b></div><div><label>Next task starts at</label><b id="nextStart">540.00 RWF</b></div><div><label>Tasks remaining</label><b id="remaining">107</b></div></div>
+      <p class="warning">Review the actual balance before locking. This action is irreversible inside this plan.</p>
+      <button class="primary" id="lockBtn">CONFIRM OUTCOME & LOCK TASK</button>
+      <div class="notice">This tracker does not execute trades or move money. The 8% rate is a mathematical assumption, not a promised or reliable return.</div>
+    </div>
+    <div class="card"><div class="taskhead"><h3>Task ledger</h3><span class="locked">Read-only history</span></div><div class="history" id="history"></div></div>
+  </section>
+  <div class="footer">Data is saved in this browser on this device. Clearing browser storage may erase the plan. Keep a separate backup of important records.</div>
+</main>
+<script>
+const dayCounts=[10,9,9,8,8,7,7,6,6,6,5,5,5,5,4,4,4];
+const startDate=new Date(2026,11,31);
+const TOTAL=dayCounts.reduce((a,b)=>a+b,0);
+const KEY='h15wa_oneway_taskdesk_v1';
+const money=n=>Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const dateLabel=d=>d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+function buildTasks(){let arr=[],n=1;dayCounts.forEach((count,di)=>{for(let j=0;j<count;j++){let d=new Date(startDate);d.setDate(d.getDate()+di);arr.push({id:n,day:di+1,date:dateLabel(d),dayTasks:count});n++}});return arr}
+let tasks=buildTasks();
+let state=load();
+function load(){try{let s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.records)&&s.start>=0)return s}catch(e){}return {start:500,target:2000000,rate:8,records:[]}}
+function save(){localStorage.setItem(KEY,JSON.stringify(state))}
+function lastBalance(){return state.records.length?state.records[state.records.length-1].actual:state.start}
+function current(){return tasks[state.records.length]}
+function render(){
+ let bal=lastBalance(),done=state.records.length,cur=current(),pct=Math.min(100,bal/state.target*100);
+ document.getElementById('balance').textContent=money(bal)+' RWF';
+ document.getElementById('target').textContent=money(state.target);
+ document.getElementById('done').textContent=done+' / '+TOTAL;
+ document.getElementById('progressPct').textContent=pct.toFixed(2)+'%';
+ document.getElementById('progressText').textContent=done+' of '+TOTAL+' tasks';
+ document.getElementById('progressBar').style.width=(done/TOTAL*100)+'%';
+ document.getElementById('planStatus').textContent=done===TOTAL?'COMPLETE':'ACTIVE';
+ document.getElementById('taskStatus').textContent=done===TOTAL?'All tasks locked':`Task ${done+1} ready`;
+ const card=document.getElementById('currentCard');
+ if(!cur){card.innerHTML='<div class="eyebrow">Plan completed</div><h2>All 108 tasks are permanently locked.</h2><p class="muted">No further tasks are available in this plan.</p>';renderHistory();return}
+ document.getElementById('taskDate').textContent=`Day ${cur.day} · ${cur.date}`;
+ document.getElementById('taskTitle').textContent=`Task ${cur.id} of ${TOTAL}`;
+ document.getElementById('taskStart').textContent=money(bal)+' RWF';
+ document.getElementById('rate').value=state.rate;
+ document.getElementById('actual').value='';
+ document.getElementById('pill').textContent='READY';
+ document.getElementById('remaining').textContent=TOTAL-done-1;
+ document.getElementById('dayCount').textContent=cur.dayTasks+' tasks';
+ updateCalc();
+ document.getElementById('lockBtn').disabled=false;
+ renderHistory();
+}
+function updateCalc(){
+ let bal=lastBalance(),r=Number(document.getElementById('rate').value||0),projected=bal*(1+r/100);
+ document.getElementById('plannedEnd').textContent=money(projected)+' RWF';
+ document.getElementById('gain').textContent=(projected-bal>=0?'+':'')+money(projected-bal)+' RWF';
+ document.getElementById('nextStart').textContent=money(projected)+' RWF';
+}
+function renderHistory(){
+ let h=document.getElementById('history');h.innerHTML='';
+ state.records.slice().reverse().forEach(rec=>{let el=document.createElement('div');el.className='history-row';el.innerHTML=`<div class="num">#${rec.id}</div><div><strong>Task ${rec.id} · ${rec.date}</strong><small>Locked · ${money(rec.start)} → ${money(rec.actual)} RWF</small></div><div class="${rec.actual>=rec.start?'up':'down'}">${rec.actual>=rec.start?'+':''}${money(rec.actual-rec.start)}</div>`;h.appendChild(el)});
+ let next=current();if(next){for(let i=state.records.length+1;i<=Math.min(TOTAL,state.records.length+8);i++){let t=tasks[i-1],el=document.createElement('div');el.className='history-row future';el.innerHTML=`<div class="num">#${t.id}</div><div><strong>Task ${t.id} · ${t.date}</strong><small>Future · locked until previous task is confirmed</small></div><div class="locked">LOCKED</div>`;h.appendChild(el)}}
+ if(!state.records.length)h.innerHTML='<p class="muted">No completed tasks yet. Your first task is ready.</p>';
+}
+document.getElementById('rate').addEventListener('input',()=>{state.rate=Number(document.getElementById('rate').value||0);save();updateCalc()});
+document.getElementById('actual').addEventListener('input',()=>{document.getElementById('pill').textContent='UNCONFIRMED';});
+document.getElementById('lockBtn').addEventListener('click',()=>{
+ let cur=current();if(!cur)return;
+ let actual=Number(document.getElementById('actual').value);
+ if(document.getElementById('actual').value.trim()===''||!Number.isFinite(actual)||actual<0){alert('Enter a valid actual ending balance first.');return}
+ let start=lastBalance();
+ if(!confirm(`Lock Task ${cur.id} permanently?\nStarting: ${money(start)} RWF\nActual ending: ${money(actual)} RWF\nThis task cannot be reopened or edited.`))return;
+ state.records.push({id:cur.id,day:cur.day,date:cur.date,start,actual,rate:state.rate,lockedAt:new Date().toISOString()});
+ save();render();
+});
+render();
+</script>
+</body>
+</html>
